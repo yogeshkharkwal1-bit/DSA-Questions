@@ -1,6 +1,6 @@
-public class pettern{
+public class pattern{
     // starpattern 
-    public static void star_pettern(int n,char ch){
+    public static void star_Pattern(int n,char ch){
         n = 4;
         ch = 'a';
         for(int i = 1;i<=n;i++){
@@ -12,8 +12,8 @@ public class pettern{
         }
         
     }
-    // this is the function that print the number pettern in the given rows and columns
-    public static void num_pettern(int n,int num){
+    // this is the function that print the number Pattern in the given rows and columns
+    public static void num_Pattern(int n,int num){
         n = 4;
         num = 1;
         for(int i = 1;i<=n;i++){
@@ -25,8 +25,8 @@ public class pettern{
         }
         
     }
-    // this is the function that print the hollow pettern of the given rows and columns
-    public static void hollow_pettern(int tot_raw,int tot_col){
+    // this is the function that print the hollow Pattern of the given rows and columns
+    public static void hollow_Pattern(int tot_raw,int tot_col){
 
         for (int i=1;i<=tot_raw;i++){
             for(int j=1;j<=tot_col;j++){
@@ -52,7 +52,7 @@ public class pettern{
             System.out.println();
         }
     }
-    // num pettern peramed that print the number in the peramed shape
+    // num Pattern peramed that print the number in the peramed shape
     public static void inverted_num_peramed(int n){
         for(int i=1 ;i<=n;i++){
             for(int j=1;j<=(n+1)-i;j++){
@@ -104,8 +104,65 @@ public class pettern{
         }
 
     }
+    // SOLID RhomBus Pattern 
+    public static void solid_rhombus(int n) {
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=(n-i);j++){
+                System.out.print(" ");
+            }
+            for(int j=1;j<=n;j++){
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        
+    }
+
+    // Hollow RhomBus Pattern 
+    public static void hollow_rhombus(int n) {
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=(n-i);j++){
+                System.out.print(" ");
+            }
+            for(int j=1;j<=n;j++){
+                if(i==1 || i==n || j==1 || j==n){
+                    System.out.print("*");
+                }else{
+                    System.out.print(" ");
+                }
+                
+            }
+            System.out.println();
+            
+        }
+        
+    }
+   
+    // Diamond_Pattern
+    public static void Diamond_Pattern(int n) {
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=(n-i);j++){
+                System.out.print(" ");
+            }
+            for(int j=1;j<=(2*i)-1;j++){
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+
+        for(int i=n;i>=1;i--){
+            for(int j=1;j<=(n-i);j++){
+                System.out.print(" ");
+            }
+            for(int j=1;j<=(2*i)-1;j++){
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        
+    }
     public static void main(String args[]) {
         // call the function here 
-        butterfly_shape(10);
+        Diamond_Pattern(5);
     }
 }

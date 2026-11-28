@@ -1,5 +1,3 @@
-import java.util.*;
-
 public class Logic {
     // factorial of the n number 
     public static int  factorial(int n){
@@ -79,7 +77,6 @@ public class Logic {
 
     
     public static void main(String args[]){
-        Scanner sc = new Scanner(System.in);
         // call the function heree 
 
     }
