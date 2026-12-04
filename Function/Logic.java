@@ -1,83 +1,79 @@
 public class Logic {
-    // factorial of the n number 
-    public static int  factorial(int n){
 
-        if(n<0){
-            System.out.print("please enter a positive number");
+    // Factorial of n (returns long to support larger values up to 20!)
+    public static long factorial(int n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("Factorial is not defined for negative numbers.");
         }
 
-        if(n==0 || n==1){
-            System.out.print("the fact of 0 and 1 is 1");
+        long fact = 1;
+        for (int i = 2; i <= n; i++) {
+            fact *= i;
         }
-
-        int fact = 1;
-
-        for (int i=n;i>=1;i--){
-            fact = fact*i;
-        }
-
-        // System.out.println("The factorial of the number is :" + fact);
         return fact;
     }
 
-    // sum of the all numbers 
-    public static int  sumOfAll(int n){
-
-        if(n<=0){
-            System.out.print("please enter a positive number");
+    // Sum of first n natural numbers (1 + 2 + ... + n)
+    public static long sumOfAll(int n) {
+        if (n < 0) {
+            throw new IllegalArgumentException("n must be non-negative.");
         }
 
-        int sum = 0;
-
-        for (int i=n;i>=1;i--){
-            sum = sum+i;
+        long sum = 0;
+        for (int i = 1; i <= n; i++) {
+            sum += i;
         }
-
-        // System.out.println("The factorial of the number is :" + fact);
         return sum;
     }
 
-    // binary to decimal 
-    public static void BTD(int num){
-        int n = num;
-        String numStr = String.valueOf(n);
-        int pow = 0;
-        int dec = 0;
-        int LD = 0;
-
-        for (int i = 1;i<=numStr.length();i++){
-            LD = n%10;
-            dec = dec + (LD* (int) Math.pow(2,pow));
-            n = n/10;
-            pow++;
+    // Binary to Decimal (e.g., 1011 -> 11)
+    public static int binaryToDecimal(int binaryNum) {
+        if (binaryNum < 0) {
+            throw new IllegalArgumentException("Binary input must be non-negative.");
         }
 
-        System.out.println(dec);
+        int n = binaryNum;
+        int decimal = 0;
+        int powerOfTwo = 1;
 
-    }
-
-    // decimal to binary
-    public static void DTB(int num){
-        int n = num;
-        int pow = 0;
-        int binary = 0;
-        
-        while(n >0 ){
-        
-            int reminder = n%2;
-            binary = binary + (reminder* (int) Math.pow(10,pow));
-            pow++;
-            n = n/2;
-        
+        while (n > 0) {
+            int lastDigit = n % 10;
+            if (lastDigit != 0 && lastDigit != 1) {
+                throw new IllegalArgumentException("Invalid binary digit found: " + lastDigit);
+            }
+            decimal += lastDigit * powerOfTwo;
+            powerOfTwo *= 2;
+            n /= 10;
         }
 
-        System.out.println(binary);
-
+        return decimal;
     }
 
-    
-    public static void main(String[] args){
-        // call the function heree 
+    // Decimal to Binary (uses StringBuilder to avoid int overflow)
+    public static String decimalToBinary(int decimalNum) {
+        if (decimalNum < 0) {
+            throw new IllegalArgumentException("Decimal input must be non-negative.");
+        }
+        if (decimalNum == 0) {
+            return "0";
+        }
 
+        StringBuilder binary = new StringBuilder();
+        int n = decimalNum;
+
+        while (n > 0) {
+            int remainder = n % 2;
+            binary.append(remainder);
+            n /= 2;
+        }
+
+        return binary.reverse().toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Factorial(5): " + factorial(5));
+        System.out.println("Sum(1..5): " + sumOfAll(5));
+        System.out.println("Binary 1011 -> Decimal: " + binaryToDecimal(1011));
+        System.out.println("Decimal 13 -> Binary: " + decimalToBinary(13));
     }
 }
