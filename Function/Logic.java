@@ -76,7 +76,7 @@ public class Logic {
     }
 
     
-    public static void main(String args[]){
+    public static void main(String[] args){
         // call the function heree 
 
     }

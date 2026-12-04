@@ -161,7 +161,7 @@ public class pattern{
         }
         
     }
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         // call the function here 
         Diamond_Pattern(5);
     }
