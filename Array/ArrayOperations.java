@@ -95,9 +95,63 @@ public class ArrayOperations {
         System.out.println();
     }
 
-    public static void main(String[] args) {
-        int[] number = {2, 4, 6, 8, 10, 12, 14, 16, 18};
+    // prorgam that helps to find the sum of the previous subarray elements 
+    public static void seriesOfSumArray(int[] num) {
+        int curr_sum = 0;
+        for (int i = 0; i < num.length; i++) {
+            for (int j = i; j < num.length; j++) {
+                curr_sum = 0;
+                System.out.print("[");
+                for (int k = i; k <= j; k++) {
+                    curr_sum += num[k];
+                    System.out.print(curr_sum);
+                    if (k < j) {
+                        System.out.print(", ");
+                    }
+                }
+                System.out.print("] ");
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
+    
+    // program that find the max subarray sum form the  array 
+    public static void maxSubArraySum(int[] num) {
+        int curr_sum = 0;
+        int max_sum = Integer.MIN_VALUE;
+        for (int i = 0; i < num.length; i++) {
+            for (int j = i; j < num.length; j++) {
+                curr_sum = 0;
+                for (int k = i; k <= j; k++) {
+                    curr_sum += num[k];
+                    
+                }
+                if(max_sum < curr_sum){
+                    max_sum = curr_sum;
+                }
+            }
+        }
+        System.out.println("Max subarray sum is : " + max_sum);
+    }
 
-        subArray(number);
+    public static void prefixArraySum(int[] num) {
+        int curr_sum = 0;
+        int max_sum = Integer.MIN_VALUE;
+        for (int i = 0; i < num.length; i++) {
+            if(curr_sum < 0){
+                curr_sum = 0;
+            }else{
+                curr_sum += num[i];
+            }
+            max_sum = Math.max(curr_sum,max_sum);
+        }
+        System.out.println("Max subarray sum is : " + max_sum);
+    }
+
+    public static void main(String[] args) {
+        int[] number = {-2,-3,4,-1,-2,1,5,-3};
+
+        maxSubArraySum(number);
     }
 }
