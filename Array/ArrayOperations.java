@@ -1,4 +1,5 @@
 package Array;
+import java.util.*;
 
 public class ArrayOperations {
 
@@ -148,10 +149,114 @@ public class ArrayOperations {
         }
         System.out.println("Max subarray sum is : " + max_sum);
     }
+    // Trapping Rainwater probllem 
+    public static void TrappedWater(int[] height) {
+
+        if(height.length < 3){
+            System.out.println("please enter a valid array that size must be greater then or equals to 3");
+        }else{
+            int trapperWater = 0;
+        int[] leftMaxBoundary = new int[height.length];
+        leftMaxBoundary[0] = height[0];
+
+        for(int i=1;i<height.length;i++){
+            leftMaxBoundary[i] = Math.max(height[i],leftMaxBoundary[i-1]);
+        
+        }
+
+        int[] rightMaxBoundary = new int[height.length];
+        rightMaxBoundary[height.length-1] = height[height.length-1];
+
+        for(int i=height.length-2;i>=0;i--){
+            rightMaxBoundary[i] = Math.max(height[i],rightMaxBoundary[i+1]);
+
+        }
+
+        for (int i=0;i<height.length;i++){
+            int waterLevel = Math.min(leftMaxBoundary[i],rightMaxBoundary[i]);
+            trapperWater += waterLevel - height[i];
+
+        }
+        System.out.println(trapperWater);
+        }
+    }
+
+    public static int stockProfilt(int [] stockPrice ){
+        int buyPrise = Integer.MAX_VALUE;
+        int Maxporfit = 0;
+
+        for(int i=0;i<stockPrice.length;i++){
+            if(buyPrise<stockPrice[i]){
+                int profit = stockPrice[i] - buyPrise;
+                Maxporfit = Math.max(Maxporfit,profit);
+            }else{
+                buyPrise = stockPrice[i];
+            }
+        }
+
+        return buyPrise;
+    }
+
+    // Sorting Questions 
+    public static void bubblesort(int []array){
+        int n = array.length;
+
+        for (int step = 0; step < n - 1; step++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < n - 1 - step; j++) {
+                if (array[j] > array[j + 1]) {
+                    int temp = array[j];
+                    array[j] = array[j + 1];
+                    array[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+
+            // If no two elements were swapped in this pass, the array is sorted
+            if (!swapped) {
+                if (step == 0) {
+                    System.out.println("already sorted");
+                }
+                break;
+            }
+        }
+
+        System.err.print("[");
+        for(int i=0;i<array.length;i++){
+            System.err.print(array[i]+" ");
+        }
+        System.err.print(" "+"]");
+
+    }
+
+    // Selection Sort 
+    public static void selectionSort(int []array){
+        for(int i=0;i<array.length-1;i++){
+            int minPosition = i;
+            for(int j=i+1;j<array.length;j++){
+                if(array[minPosition] > array[j]){
+                    minPosition = j;
+                }
+
+            }
+            int temp = array[i];
+            array[i] = array[minPosition];
+            array[minPosition] = temp;
+        }
+
+        System.err.print("[");
+        for(int i=0;i<array.length;i++){
+            System.err.print(array[i]+" ");
+        }
+        System.err.print(" "+"]");
+
+    }
 
     public static void main(String[] args) {
-        int[] number = {-2,-3,4,-1,-2,1,5,-3};
+        int[] number = {1,4,2,5,6,9,7};
+    
 
-        maxSubArraySum(number);
+        selectionSort(number);
     }
 }
